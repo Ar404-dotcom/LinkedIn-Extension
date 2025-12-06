@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Job Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 Job Applications</h1>
+      <div class="header-actions">
+        <span class="job-count" id="jobCount">0 jobs tracked</span>
+        <button id="settingsBtn" class="btn-settings" title="Settings">⚙️</button>
+        <button id="clearAll" class="btn-clear">Clear All</button>
+      </div>
+    </header>
+    
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-header">
+        <h2>⚙️ Settings</h2>
+        <button id="closeSettings" class="btn-close">✕</button>
+      </div>
+      <div class="settings-content">
+        <div class="setting-group">
+          <label for="webhookUrl">Google Sheets Webhook URL</label>
+          <input 
+            type="text" 
+            id="webhookUrl" 
+            placeholder="https://script.google.com/macros/s/your-script-id/exec"
+            class="webhook-input"
+          />
+          <button id="saveWebhook" class="btn-save">Save Webhook</button>
+          <p class="help-text">
+            <a href="#" id="setupGuide" class="help-link">📖 How to set up Google Sheets integration</a>
+          </p>
+          <div id="webhookStatus" class="webhook-status"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="jobList" class="job-list">
+      <!-- Jobs will be dynamically inserted here -->
+    </div>
+    
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <h2>No jobs tracked yet</h2>
+      <p>Click "Apply" or "Easy Apply" on LinkedIn job pages to start tracking your applications.</p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
